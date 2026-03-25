@@ -1,0 +1,17 @@
+name: Keep Render Alive
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping Render server (waits up to 120s for cold start)
+        run: |
+          echo "Pinging https://nine0s-rule-bot.onrender.com/ ..."
+          curl --max-time 120 --retry 1 --retry-delay 10 https://nine0s-rule-bot.onrender.com/ || true
+          echo "Done"
